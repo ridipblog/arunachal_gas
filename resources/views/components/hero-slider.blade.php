@@ -66,11 +66,11 @@
                     x-transition:leave-end="opacity-0"
                     class="absolute inset-0 w-full h-full">
 
-                    {{-- Image Cover --}}
+                    {{-- Image Cover (Anchored to top so scroll-shrink crops only from the bottom) --}}
                     <img
                         :src="slide?.image_url || slide?.img || ''"
                         :alt="slide?.image_alt || slide?.alt || slide?.title || 'Hero Slide'"
-                        class="absolute inset-0 w-full h-full object-cover object-center block select-none pointer-events-none"
+                        class="absolute inset-0 w-full h-full object-cover object-top block select-none pointer-events-none"
                         draggable="false">
 
                 </div>
