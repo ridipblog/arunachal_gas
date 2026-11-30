@@ -34,12 +34,14 @@
                     $imageAlt = $isObject ? ($card->image_alt ?? $title) : ($card['image_alt'] ?? $title);
                     $isFirst = $index === 0;
                 @endphp
-                <div class="journey-card opacity-0 relative w-full rounded-2xl md:rounded-3xl overflow-hidden shadow-xs border border-gray-100 group will-change-transform {{ $isFirst ? 'md:row-span-2 min-h-[380px] md:min-h-full' : 'h-[200px] sm:h-[225px]' }}">
-                    <img src="{{ $imageUrl }}"
-                        alt="{{ $imageAlt }}"
-                        loading="lazy"
-                        class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 block">
-                    <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent flex flex-col justify-end p-5 {{ $isFirst ? 'sm:p-6' : '' }} text-white">
+                <div class="journey-card relative w-full rounded-2xl md:rounded-3xl overflow-hidden shadow-xs border border-gray-100 group will-change-transform {{ $isFirst ? 'md:row-span-2 min-h-[380px] md:min-h-full' : 'h-[200px] sm:h-[225px]' }}">
+                    <div class="w-full h-full overflow-hidden">
+                        <img src="{{ $imageUrl }}"
+                            alt="{{ $imageAlt }}"
+                            loading="lazy"
+                            class="journey-card-img w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 block will-change-transform">
+                    </div>
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent flex flex-col justify-end p-5 {{ $isFirst ? 'sm:p-6' : '' }} text-white pointer-events-none">
                         <h3 class="{{ $isFirst ? 'text-base sm:text-lg line-clamp-2' : 'text-sm sm:text-base line-clamp-1' }} font-bold text-white leading-tight">
                             {{ $title }}
                         </h3>
