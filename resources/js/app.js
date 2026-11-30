@@ -756,74 +756,88 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // ─────────────────────────────────────────────────────────────
-    // ANIMATION 10: "Capturing Our Journey" 2-Phase Parallax (#capturing-journey)
-    // • Trigger: Scrolling from #solutions into #capturing-journey
-    // • Phase 1: The whole section (container & header) rises smoothly from bottom to top
-    //   with slow, gentle sine.inOut easing and gradual opacity fade.
-    // • Phase 2 (Sequential): After the section enters, the 5 gallery image cards emerge
-    //   from deeper below and glide upward into their grid positions with the same slow,
-    //   gentle parallax scrub.
+    // ANIMATION 10: "Capturing Our Journey" Full Bottom-to-Top Rise & Cascade (#capturing-journey)
+    // • Trigger: Scrolling from #solutions into #capturing-journey in ONE scroll
+    // • Visibly rises from deep at the bottom into actual resting position:
+    //   - Whole section starts deep below (y: 240px) and glides smoothly up into position (y: 0)
+    //   - Header floats into resting position (y: 130px -> 0)
+    //   - All 5 bento photo cards emerge from bottom (y: 220px -> 0) ONE AFTER ONE (stagger: 0.13)
+    //   - Inner photos settle with rich depth (scale: 1.12 -> 1.0)
+    //   - Smooth toggleActions ('play none none reverse') starting right as section enters bottom fold
     // ─────────────────────────────────────────────────────────────
     const journeySec = document.getElementById('capturing-journey');
     const journeyHeader = document.querySelector('.journey-header');
     const journeyCards = document.querySelectorAll('.journey-card');
+    const journeyCardImgs = document.querySelectorAll('.journey-card-img');
 
     if (journeySec) {
         const isMobile = window.innerWidth < 768;
-        const initialCardY = isMobile ? 140 : 240;
 
-        // Ensure cards are explicitly hidden and positioned down upfront to prevent double-show
+        // Pre-position bento cards deep below fold with opacity 0 so they can emerge one by one
         if (journeyCards.length > 0) {
-            gsap.set(journeyCards, { opacity: 0, y: initialCardY });
+            gsap.set(journeyCards, { opacity: 0, y: isMobile ? 140 : 220 });
         }
 
         const journeyTl = gsap.timeline({
             scrollTrigger: {
                 trigger: journeySec,
-                start: isMobile ? 'top 100%' : 'top 105%',
-                end: isMobile ? 'top 10%' : 'top 12%',
-                scrub: 2.8, // Ultra-slow, luxurious scrub damping
+                start: isMobile ? 'top 96%' : 'top 93%',
+                toggleActions: 'play none none reverse',
                 invalidateOnRefresh: true
             }
         });
 
-        // Phase 1: Whole section & header rise slowly from deep at the bottom with gentle fade
+        // 1. Whole section visibly glides up from deep at the bottom into actual resting position
         journeyTl.fromTo(journeySec,
-            { opacity: 0, y: isMobile ? 160 : 280 },
+            { y: isMobile ? 140 : 240, opacity: 0.1 },
             {
-                opacity: 1,
                 y: 0,
-                duration: 2.2, // Extended duration to make bottom-to-top rise noticeably slower
-                ease: 'sine.inOut'
-            }
+                opacity: 1,
+                ease: 'power3.out',
+                duration: 0.85
+            },
+            0
         );
 
+        // 2. Section header rises smoothly into resting position
         if (journeyHeader) {
             journeyTl.fromTo(journeyHeader,
-                { opacity: 0, y: isMobile ? 80 : 160 },
+                { y: isMobile ? 70 : 130, opacity: 0 },
                 {
-                    opacity: 1,
                     y: 0,
-                    duration: 1.8,
-                    ease: 'sine.inOut'
+                    opacity: 1,
+                    ease: 'power3.out',
+                    duration: 0.75
                 },
-                0 // synchronized with section entrance
+                0.1
             );
         }
 
-        // Phase 2: After section enters, images emerge faster and crisply from bottom
+        // 3. Bento image cards emerge from deep at the bottom to actual position ONE AFTER ONE
         if (journeyCards.length > 0) {
-            journeyTl.fromTo(journeyCards,
-                { opacity: 0, y: initialCardY },
+            journeyTl.to(journeyCards,
                 {
                     opacity: 1,
                     y: 0,
-                    stagger: 0.07,
-                    duration: 0.85, // Faster, snappier image entrance
-                    ease: 'power2.out',
-                    immediateRender: false
+                    stagger: 0.13, // Sequential one-by-one cascade
+                    duration: 0.8,
+                    ease: 'power3.out'
                 },
-                ">-0.2" // begins as section settles into place
+                0.22
+            );
+        }
+
+        // 4. Subtle inner photo zoom settling as each card emerges
+        if (journeyCardImgs.length > 0) {
+            journeyTl.fromTo(journeyCardImgs,
+                { scale: 1.12 },
+                {
+                    scale: 1.0,
+                    stagger: 0.13,
+                    duration: 0.9,
+                    ease: 'power2.out'
+                },
+                0.22
             );
         }
     }
