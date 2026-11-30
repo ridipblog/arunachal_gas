@@ -18,7 +18,7 @@ class AuthController extends Controller
     {
         try {
             if (Auth::check() && Auth::user()?->is_admin) {
-                return redirect()->route('admin.services.index');
+                return redirect()->route('admin.dashboard');
             }
 
             return view('admin.auth.login');
@@ -45,7 +45,7 @@ class AuthController extends Controller
             if (Auth::attempt([...$credentials, 'is_admin' => true], $remember)) {
                 $request->session()->regenerate();
 
-                return redirect()->intended(route('admin.services.index'))
+                return redirect()->intended(route('admin.dashboard'))
                     ->with('success', 'Welcome back to Arunachal Gas Admin Panel!');
             }
 

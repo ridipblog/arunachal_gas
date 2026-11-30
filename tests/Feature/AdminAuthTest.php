@@ -42,7 +42,7 @@ class AdminAuthTest extends TestCase
             'password' => 'password123',
         ]);
 
-        $response->assertRedirect('/admin/services');
+        $response->assertRedirect('/admin');
         $this->assertAuthenticatedAs($admin);
     }
 
